@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiderman: Brand New Day</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Web Animation Background -->
+    <div class="web-container" id="webContainer"></div>
+    
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="spider-symbol">🕷️</div>
+            <h1 class="glitch" data-text="BRAND NEW DAY">BRAND NEW DAY</h1>
+            <p class="subtitle">The Legend Begins Anew</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('story')">Explore Story</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('characters')">Meet Characters</button>
+            </div>
+        </div>
+        <div class="hero-spider">
+            <svg viewBox="0 0 100 100" class="spider-icon">
+                <circle cx="50" cy="50" r="15" fill="#e23636"/>
+                <ellipse cx="50" cy="35" rx="10" ry="12" fill="#e23636"/>
+                <line x1="50" y1="20" x2="50" y2="5" stroke="#fff" stroke-width="2"/>
+                <line x1="40" y1="25" x2="25" y2="10" stroke="#fff" stroke-width="2"/>
+                <line x1="60" y1="25" x2="75" y2="10" stroke="#fff" stroke-width="2"/>
+                <line x1="35" y1="35" x2="15" y2="25" stroke="#fff" stroke-width="2"/>
+                <line x1="65" y1="35" x2="85" y2="25" stroke="#fff" stroke-width="2"/>
+                <line x1="30" y1="50" x2="10" y2="50" stroke="#fff" stroke-width="2"/>
+                <line x1="70" y1="50" x2="90" y2="50" stroke="#fff" stroke-width="2"/>
+                <line x1="35" y1="65" x2="15" y2="75" stroke="#fff" stroke-width="2"/>
+                <line x1="65" y1="65" x2="85" y2="75" stroke="#fff" stroke-width="2"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Story Section -->
+    <section id="story" class="story-section">
+        <div class="container">
+            <h2 class="section-title">The Story</h2>
+            <div class="story-grid">
+                <div class="story-card" onclick="flipCard(this)">
+                    <div class="card-front">
+                        <div class="card-icon">🕸️</div>
+                        <h3>The Deal</h3>
+                        <p>Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Peter Parker made the ultimate sacrifice — trading his marriage to Mary Jane to save Aunt May's life in a deal with Mephisto.</p>
+                    </div>
+                </div>
+                <div class="story-card" onclick="flipCard(this)">
+                    <div class="card-front">
+                        <div class="card-icon">🎭</div>
+                        <h3>New Identity</h3>
+                        <p>Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p>The world forgot Peter Parker is Spider-Man. A fresh start, new mysteries, and the return of classic villains.</p>
+                    </div>
+                </div>
+                <div class="story-card" onclick="flipCard(this)">
+                    <div class="card-front">
+                        <div class="card-icon">⚡</div>
+                        <h3>Triple Threat</h3>
+                        <p>Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p>Three times a month! The excitement never stopped with rotating creative teams bringing fresh adventures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="characters-section">
+        <div class="container">
+            <h2 class="section-title">Key Characters</h2>
+            <div class="character-slider">
+                <div class="character-card active">
+                    <div class="character-image spiderman-bg"></div>
+                    <div class="character-info">
+                        <h3>Spider-Man</h3>
+                        <p class="character-alias">Peter Parker</p>
+                        <p class="character-desc">Back to basics with web-shooters, witty banter, and the weight of great responsibility.</p>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <div class="character-image auntmay-bg"></div>
+                    <div class="character-info">
+                        <h3>Aunt May</h3>
+                        <p class="character-alias">May Parker</p>
+                        <p class="character-desc">Alive and well, running the F.E.A.S.T. center to help the homeless of New York.</p>
+                    </div>
+                </div>
+                <div class="character-card">
+                    <div class="character-image harry-bg"></div>
+                    <div class="character-info">
+                        <h3>Harry Osborn</h3>
+                        <p class="character-alias">The Prodigal Son</p>
+                        <p class="character-desc">Back from the dead, running Oscorp, and caught between friendship and family legacy.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-btn" onclick="changeSlide(1)">❯</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="container">
+            <blockquote class="comic-quote">
+                <span class="quote-mark">"</span>
+                <p id="quoteText">With great power comes great responsibility.</p>
+                <span class="quote-mark">"</span>
+                <cite>— Uncle Ben</cite>
+            </blockquote>
+            <button class="btn btn-quote" onclick="newQuote()">New Quote</button>
+        </div>
+    </section>
+
+    <!-- Villains Gallery -->
+    <section class="villains-section">
+        <div class="container">
+            <h2 class="section-title">Rogues Gallery</h2>
+            <div class="villains-grid">
+                <div class="villain-item" onmouseover="showVillainInfo(this)" onmouseout="hideVillainInfo(this)">
+                    <div class="villain-mask green"></div>
+                    <h4>Green Goblin</h4>
+                </div>
+                <div class="villain-item" onmouseover="showVillainInfo(this)" onmouseout="hideVillainInfo(this)">
+                    <div class="villain-mask black"></div>
+                    <h4>Venom</h4>
+                </div>
+                <div class="villain-item" onmouseover="showVillainInfo(this)" onmouseout="hideVillainInfo(this)">
+                    <div class="villain-mask blue"></div>
+                    <h4>Electro</h4>
+                </div>
+                <div class="villain-item" onmouseover="showVillainInfo(this)" onmouseout="hideVillainInfo(this)">
+                    <div class="villain-mask sand"></div>
+                    <h4>Sandman</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">🕷️ Brand New Day Tribute 🕷️</p>
+                <p class="footer-sub">Created with web-slinging passion</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">Share</a>
+                    <a href="#" class="social-link">Star</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
